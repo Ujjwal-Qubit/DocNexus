@@ -1,0 +1,117 @@
+DocNexus Benchmark Report – Phase 1
+Objective
+Evaluate the retrieval effectiveness of the DocNexus semantic search pipeline using the BEIR SciFact benchmark dataset. SciFact is part of the BEIR benchmark suite and contains scientific claims, documents, and relevance judgments for retrieval evaluation. [github.com], [github.com]
+
+Dataset
+Plain Text1Dataset: BEIR SciFact2Documents Indexed: 5,1833Queries Evaluated: 3004Embedding Model: BAAI/bge-small-en-v1.55Retriever: Dense Vector Retrieval6Similarity Metric: Cosine Similarity7Top-K: 10Show more lines
+
+Results
+Recall@10
+Plain Text10.8567 (85.67%)2``Show more lines
+Meaning:
+
+The correct document was retrieved within the top 10 results for 85.67% of benchmark queries.
+
+
+MRR@10
+Plain Text10.6845Show more lines
+Meaning:
+
+Relevant documents were typically ranked near the top of the result list.
+
+
+nDCG@10
+Plain Text10.7257Show more lines
+Meaning:
+
+The overall ranking quality is strong, with relevant documents generally appearing close to their ideal positions.
+
+
+Summary Table
+
+Metric              Vector              Hybrid V1               Hybrid V2               Hybrid V3
+Recall@10           0.8567              0.7033                  0.8567                  
+MRR@10              0.6845              0.5926                  0.6845                  
+nDCG@10             0.7257              0.6203                  0.7257                  
+
+Findings
+
+Strengths
+
+Retrieval successfully finds relevant documents for most benchmark queries.
+BGE embeddings demonstrate strong semantic matching capability.
+Ranking quality is good, as reflected by MRR and nDCG scores.
+Benchmark infrastructure is now established and can be reused for future evaluations.
+
+Limitations
+
+Evaluation currently measures vector retrieval only.
+Actual DocNexus production retrieval is hybrid search (vector + keyword).
+Only 300 benchmark queries were evaluated.
+Answer generation (Gemini/Groq) has not yet been evaluated.
+
+(.venv_eval) C:\Bunny\DocNexus\evaluation\scripts>python evaluate_hybrid.py
+Loading model...
+Loading weights: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 9178.92it/s]
+Loaded 5183 documents
+Ground Truth Queries: 300
+Loaded 1109 queries
+Processed 100
+Processed 200
+Processed 300
+
+=== HYBRID SEARCH RESULTS ===
+Queries Evaluated: 300
+Hits: 211
+Recall@10: 0.7033
+MRR@10: 0.5926
+nDCG@10: 0.6203
+
+
+=== VECTOR SCORES ===
+{'Document_Id': '24735908', 'Score': 0.6998006094100508}
+{'Document_Id': '20544428', 'Score': 0.6772165001213932}
+{'Document_Id': '33118292', 'Score': 0.676822455348496}
+{'Document_Id': '39903312', 'Score': 0.6755586865517706}
+{'Document_Id': '15648443', 'Score': 0.6730303120858326}
+
+=== KEYWORD SCORES ===
+{'Document_Id': '6766459', 'score': 1.9961180124223603}
+{'Document_Id': '15648443', 'score': 1.9365937559754698}
+{'Document_Id': '7613033', 'score': 1.5759575076219514}
+{'Document_Id': '9614443', 'score': 1.457175925925926}
+{'Document_Id': '24922825', 'score': 1.3937125748502994}
+
+
+=== NORMALIZED HYBRID RESULTS ===
+Queries Evaluated: 300
+Hits: 257
+Recall@10: 0.8567
+MRR@10: 0.6845
+nDCG@10: 0.7257
+
+=== VECTOR 90% / KEYWORD 10% ===
+Recall@10: 0.8533
+MRR@10: 0.6854
+nDCG@10: 0.7258
+
+=== VECTOR 80% / KEYWORD 20% ===
+Recall@10: 0.8500
+MRR@10: 0.6896
+nDCG@10: 0.7280
+
+=== VECTOR 70% / KEYWORD 30% ===
+Recall@10: 0.8400
+MRR@10: 0.6869
+nDCG@10: 0.7238
+
+=== RRF RESULTS ===
+Recall@10: 0.8267
+MRR@10: 0.6640
+nDCG@10: 0.7035
+
+=== VECTOR 80% / KEYWORD 20% ===
+Recall@10: 0.8600
+MRR@10: 0.6893
+nDCG@10: 0.7302
+

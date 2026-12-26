@@ -1,0 +1,89 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:latest
+    container_name: mongo_db
+
+    ports:
+      - "27017:27017"
+    
+    volumes:
+      - mongo_data:/data/db
+
+    restart: always
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: minio_storage
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-changeme123} 
+
+    command: server /data --console-address ":9001"
+
+    volumes:
+      - minio_data:/data
+
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: docnexus_backend
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      ENDPOINT_URL: http://minio:9000
+      PUBLIC_ENDPOINT_URL: http://localhost:9000
+      OLLAMA_URL: http://ollama:11434
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-changeme123}
+      NO_PROXY: minio,mongo,localhost,127.0.0.1,ollama
+      no_proxy: minio,mongo,localhost,127.0.0.1,ollama
+    depends_on:
+      - mongo
+      - minio
+      - ollama
+    restart: always
+
+  frontend:
+      build:
+        context: ./frontend
+        dockerfile: Dockerfile
+      container_name: docnexus_frontend
+
+      environment:
+        VITE_API_URL: http://localhost:8000
+
+      ports:
+        - "5173:5173"
+
+      depends_on:
+        - backend
+
+      restart: always
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: always
+
+volumes:
+  ollama_data:
+  mongo_data:
+  minio_data:

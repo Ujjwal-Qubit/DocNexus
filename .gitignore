@@ -1,0 +1,75 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Personal notes & internal development artifacts
+notes/
+Tasks Remaining.md
+guide.txt
+
+# Graphify outputs, knowledge graphs & caches
+graphify-out/
+.cache/
+.remotion/
+docnexus-film/out/qa/
+
+# Evaluation caches & telemetry
+evaluation/.venv_eval/
+evaluation/scripts/.deepeval/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.Python
+.venv/
+.venv312/
+venv/
+env/
+backend/.venv/
+backend/.venv312/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local model cache (downloaded separately per README)
+backend/hf_cache/
+
+# Large local sample / debug files
+backend/sample.pdf
+
+# Node.js & Frontend build outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Logs & temporary files
+logs/
+*.log
+*.tmp
+*.temp
+
+# IDE & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

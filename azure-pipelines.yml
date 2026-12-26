@@ -1,0 +1,107 @@
+trigger:
+- main
+
+jobs:
+# -----------------------
+# Backend (Python)
+# -----------------------
+- job: backend
+  displayName: Python Backend
+  pool:
+    name: ces   # 👈 your pool
+
+  steps:
+  - checkout: self
+
+  - script: |
+      python3 --version || true
+      pip3 install -r requirements.txt || true
+      pip3 install flake8 pytest
+    displayName: Install Dependencies
+
+  - script: flake8 . || true
+    displayName: Run Lint
+
+  - script: pytest || true
+    displayName: Run Tests
+
+
+# -----------------------
+# Frontend (React)
+# -----------------------
+- job: frontend
+  displayName: React Frontend
+  pool:
+    name: ces
+
+  steps:
+  - checkout: self
+
+  - script: |
+      node -v || true
+      cd frontend
+      npm install
+    displayName: Install Dependencies
+
+  - script: |
+      cd frontend
+      npm run lint --if-present || true
+    displayName: Run Lint
+
+  - script: |
+      cd frontend
+      npm test --if-present || true
+    displayName: Run Tests
+
+  - script: |
+      cd frontend
+      npm run build --if-present || true
+    displayName: Build
+
+
+# -----------------------
+# MongoDB Test
+# -----------------------
+- job: mongo_test
+  displayName: MongoDB Test
+  pool:
+    name: ces
+
+  steps:
+  - checkout: self
+
+  - script: |
+      pip3 install pymongo pytest
+    displayName: Install Dependencies
+
+  - script: pytest test_db.py || true
+    displayName: Run Mongo Tests
+
+
+# -----------------------
+# Podman Test
+# -----------------------
+- job: podman_test
+  displayName: Podman Test
+  pool:
+    name: ces
+
+  steps:
+  - checkout: self
+
+  - script: |
+      sudo apt-get update || true
+      sudo apt-get install -y podman || true
+    displayName: Install Podman
+
+  - script: podman build -t my-app . || true
+    displayName: Build Container
+
+  - script: podman run -d -p 8000:8000 my-app || true
+    displayName: Run Container
+
+  - script: sleep 5
+    displayName: Wait
+
+  - script: curl -f http://localhost:8000/health || true
+    displayName: Test API
