@@ -27,10 +27,7 @@ Beyond chat, DocNexus includes role-based access control across four permission 
 
 ## Product Demo
 
-[![Watch the DocNexus Product Showcase Video](docnexus-film/public/textures/live/dashboard-full.png)](docnexus-film/out/promo.mp4)
-
-- **Promo Video:** [Watch / Download `promo.mp4`](docnexus-film/out/promo.mp4) (15.7 MB, built with Remotion in [`docnexus-film/`](docnexus-film/))
-- **No-BGM Variant (SFX only):** [Download `promo-nobgm.mp4`](docnexus-film/out/promo-nobgm.mp4) (15.7 MB)
+https://github.com/user-attachments/assets/87a58dec-3fd4-4c9a-a2cb-055d4a0f8c31
 
 <details>
 <summary>More Screenshots</summary>
